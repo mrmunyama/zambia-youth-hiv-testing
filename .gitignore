@@ -40,8 +40,7 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
+
 
 # translation temp files
 po/*~
@@ -53,3 +52,9 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# DHS microdata: must not be redistributed
+data/raw/
+*.DTA
+*.dta
+*.zip
