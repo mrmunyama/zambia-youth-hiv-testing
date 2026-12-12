@@ -3,6 +3,7 @@ library(haven)      # reads Stata (.DTA) files
 library(labelled)   # searches and displays variable labels
 
 ir <- read_dta("data/raw/ZMIR81FL.DTA")   # women aged 15-49
+mr <- read_dta("data/raw/ZMMR81FL.DTA") 
 
 women <- ir |>
   filter(v012 >=15, v012 <= 24) |>
