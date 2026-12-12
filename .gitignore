@@ -58,3 +58,7 @@ data/raw/
 *.DTA
 *.dta
 *.zip
+
+# Derived DHS microdata: also not to be redistributed
+data/clean/*.rds
+data/clean/*.csv

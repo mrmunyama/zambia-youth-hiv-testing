@@ -146,6 +146,8 @@ ir_youth <- mutate(ir_youth, marital_group = case_when(
   v501 %in% c(3,4,5) ~ "formerly in union",
   .default = NA
 ))
+
+ir_youth <- mutate(ir_youth, marital_ever = if_else(v501 == 0, "never in union", "ever in union"))
 count(ir_youth, marital_group)
 
 
@@ -160,3 +162,40 @@ count(ir_youth, sex_activity)
 ir_youth <- mutate (ir_youth, ever_birth = if_else (v201 == 0, "no", "yes"))
 ir_youth <- mutate (ir_youth, modern_fp = if_else (v364 == 1, "yes", "no"))
 ir_youth <- mutate (ir_youth, internet_12m = if_else(v171a == 1, "yes", "no"))
+
+look_for(mr_youth, "region")
+look_for(mr_youth, "residence")
+look_for(mr_youth, "education")
+look_for(mr_youth, "wealth")
+look_for(mr_youth, "marital")
+look_for(mr_youth, "recent sex")
+look_for(mr_youth, "internet")
+look_for(mr_youth, "circumcised")
+
+mr_youth <- mutate(mr_youth, circumcision = case_when(
+mv483 == 0 ~ "not circumcised", 
+mv483e == 1 ~ "medical", 
+mv483d == 1 ~ "traditional",
+.default = NA
+))
+
+
+mr_youth <- mutate(mr_youth, marital_group = case_when(
+  mv501 == 0 ~ "never in union" ,
+  mv501 %in% c(1, 2) ~ "currently in union" ,
+  mv501 %in% c(3,4,5) ~ "formerly in union",
+  .default = NA
+))
+count(mr_youth, marital_group)
+mr_youth <- mutate(mr_youth, marital_ever = if_else(mv501 == 0, "never in union", "ever in union"))
+
+mr_youth <- mutate(mr_youth, sex_activity = case_when (
+  mv536 == 0 ~ "never had sex" ,
+  mv536 == 1 ~ "recently active" ,
+  mv536 == 3 ~ "not recently"
+))
+count(mr_youth, sex_activity)
+
+
+mr_youth <- mutate (mr_youth, internet_12m = if_else(mv171a == 1, "yes", "no"))
+count(mr_youth, internet_12m)
