@@ -33,3 +33,8 @@ In our case, for exploratory purposes, we wished to obtain percentages at each a
 sum(n): add up the tally to get the total
 n / sum(n): each value's share of the total
 group_by(): make sum(n) the total within each group instead of overall
+
+LOOKING FOR VARIABLES
+var_label(ir_youth$v536)    # What is this question?
+val_labels(ir_youth$v536)   # What do the codes mean?
+count(ir_youth, v536)       # How many people have each answer?
