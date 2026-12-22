@@ -27,11 +27,29 @@ women <- ir |>
           ever_birth = if_else (v201 == 0, "no", "yes"),
           modern_fp = if_else(v364 == 1, "yes", "no"),
           internet_12m = if_else(v171a == 1, "yes", "no"),
+          education2 = case_when (
+            v106 %in% c(0,1) ~ "primary or less",
+            v106 %in% c(2,3) ~ "secondary or higher",
+            .default = NA
+          ),
           wt = v005/1000000, 
           cluster = v021, 
           strata = v022
           ) |>
-    select(sex, age, age_group, never_tested, visited_12m, province,residence, education, wealth, marital_group, marital_ever, sex_activity, ever_birth, modern_fp, internet_12m, wt, cluster,strata)
+        mutate (age_group = fct_relevel(age_group, "adolescent"),
+                 residence = fct_relevel(residence, "rural"),
+                 wealth = fct_relevel(wealth, "poorest"),
+                 marital_group = fct_relevel(marital_group, "never in union"),
+                 marital_ever = fct_relevel(marital_ever, "never in union"), 
+                 sex_activity = fct_relevel(sex_activity, "never had sex"),
+                 ever_birth = fct_relevel(ever_birth, "no"),
+                 modern_fp = fct_relevel(modern_fp, "no"),
+                 internet_12m = fct_relevel(internet_12m, "no"), 
+                education2 = fct_relevel(education2, "primary or less"),
+                province = fct_relevel(province, "lusaka"), 
+                )|>
+                  
+  select(sex, age, age_group, never_tested, visited_12m, province,residence, education, education2, wealth, marital_group, marital_ever, sex_activity, ever_birth, modern_fp, internet_12m, wt, cluster,strata)
   
 nrow(women)                  # 5,889
 ncol(women)                  # 18
@@ -66,11 +84,25 @@ men <- mr |>
                                    mv483d == 1 ~ "traditional",
                                    .default = NA),
           internet_12m = if_else(mv171a == 1, "yes", "no"),
+          education2 = case_when (
+            mv106 %in% c(0,1) ~ "primary or less",
+            mv106 %in% c(2,3) ~ "secondary or higher",
+            .default = NA
+          ),
           wt = mv005/1000000, 
           cluster = mv021, 
           strata = mv022
   ) |>
-  select(sex, age, age_group, never_tested, visited_12m, visited_12m_alt, province, residence, education, wealth, marital_ever, sex_activity, circumcision, internet_12m, wt, cluster,strata)
+  mutate (age_group = fct_relevel(age_group, "adolescent"),
+          residence = fct_relevel(residence, "rural"),
+          wealth = fct_relevel(wealth, "poorest"),
+          marital_ever = fct_relevel(marital_ever, "never in union"), 
+          sex_activity = fct_relevel(sex_activity, "never had sex"),
+         circumcision= fct_relevel (circumcision, "not circumcised"),
+          internet_12m = fct_relevel(internet_12m, "no"),
+         education2 = fct_relevel(education2, "primary or less"),
+         province = fct_relevel(province, "lusaka")) |>
+  select(sex, age, age_group, never_tested, visited_12m, visited_12m_alt, province, residence, education, education2, wealth, marital_ever, sex_activity, circumcision, internet_12m, wt, cluster,strata)
 
 
 nrow(men)                    
