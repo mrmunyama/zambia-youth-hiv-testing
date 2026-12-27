@@ -38,3 +38,6 @@ LOOKING FOR VARIABLES
 var_label(ir_youth$v536)    # What is this question?
 val_labels(ir_youth$v536)   # What do the codes mean?
 count(ir_youth, v536)       # How many people have each answer?
+
+
+Classifying visits reported as "one year ago" as within the 12-month window changed the share of young male visitors never tested only slightly, from 48.0% (95% CI 46.1–49.9) to 49.3% (47.5–51.1), and did not alter the pattern by age.

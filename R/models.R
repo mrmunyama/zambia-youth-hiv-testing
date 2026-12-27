@@ -93,3 +93,14 @@ model_women_pr <- svyglm (never_tested ~ age_group + residence + education2 + pr
                        design = visitors_wn, 
                        family = quasipoisson(link = "log"))
 tidy(model_women_pr, exponentiate = TRUE, conf.int = TRUE)
+
+
+results <- bind_rows(
+  tidy(model_women, exponentiate = TRUE, conf.int = TRUE) |> mutate(model = "Women"),
+  tidy(model_men, exponentiate = TRUE, conf.int = TRUE) |> mutate(model = "Men"),
+  tidy(model_combined, exponentiate = TRUE, conf.int = TRUE) |> mutate(model = "Combined"),
+  
+) |>
+  filter(term != "(Intercept)")
+
+write_csv(results, "output/model_results.csv")
