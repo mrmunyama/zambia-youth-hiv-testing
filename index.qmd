@@ -23,27 +23,51 @@ model_results <- read_csv("output/model_results.csv", show_col_types = FALSE)
 
 # Introduction
 
-*To write.*
+HIV testing is the entry point to HIV treatment and prevention: a person living with HIV cannot start treatment until they have been diagnosed. Zambia has made substantial progress, and has reported exceeding the UNAIDS 95-95-95 targets [1]. Even then, the country still records about 23,000 new HIV infections each year [2]. Young people remain a priority group, both because a large share of new infections occur at these ages and because adolescents and young adults are less consistently reached by testing services than older adults [3, 4].
+
+This question has become more urgent. Cuts to United States government funding for global HIV programmes, beginning with a stop-work order in early 2025, reduced the resources available to Zambia's national HIV programme,  affecting testing services at health facilities [1, 5]. When community outreach is reduced, contact that already takes place between young people and health facilities becomes an increasingly important opportunity to offer testing.
+
+Previous studies using Zambia Demographic and Health Survey (ZDHS) data have examined HIV testing among young people up to 2018 [3], among adolescent girls up to 2024 [4], and among men of all ages up to 2024 [6]. These studies examined testing among young people as a whole. Less is known about young people who have **already been in contact with health services** but have never been tested. Each of these young people represents a missed opportunity: a visit at which a test could have been offered.
+
+This analysis asks: **among young people aged 15–24 who visited a health facility in the past 12 months, what share had never been tested for HIV, and which characteristics are associated with being missed?** Using the 2024 ZDHS, it provides a baseline from just before the 2025 funding reductions.
 
 # Data and methods
 
 ## Data
 
-*To write.*
+The analysis uses the 2024 Zambia Demographic and Health Survey, a nationally representative household survey conducted by the Zambia Statistics Agency and the Ministry of Health, with technical assistance from ICF through The DHS Program [7]. The survey interviewed women aged 15–49 and men aged 15–59. This analysis is restricted to respondents aged 15–24: 5,889 young women and 5,211 young men. Data were obtained from The DHS Program with permission.
 
 ## Measures
 
-*To write.*
+**Outcome.** The outcome was having **never been tested for HIV**, based on the question asking whether the respondent had ever been tested.
+
+**Study population.** The analysis focuses on young people who **visited a health facility in the past 12 months**. For women, this was measured directly by a standard survey question. The survey did not ask men the same question. Instead, men were asked how long ago they had last visited a healthcare facility, from which a comparable 12-month measure was constructed. Visits reported as "one year ago" were classified as outside the 12-month window in the main analysis, and a sensitivity analysis examined the alternative classification. Women's visits may include visits for the care of their children.
+
+**Explanatory variables.** Variables were selected using the Andersen behavioural model of health service use, which groups influences on service use into predisposing, enabling and need factors:
+
+- *Predisposing:* sex, age group (15–19, 20–24), education (primary or less; secondary or higher) and marital status.
+- *Enabling:* urban or rural residence, province, household wealth quintile, and internet use in the past 12 months.
+- *Need:* recent sexual activity (never had sex; sexually active in the last four weeks; sexually experienced but not recently active), and for women only, having ever given birth and current use of a modern contraceptive method. For men only, circumcision status (not circumcised, medically circumcised, traditionally circumcised) was included, because voluntary medical male circumcision programmes include HIV testing.
+
+Education categories were combined because few young people had no education or higher education. Marital status was grouped as never, currently or formerly in union for women; for men, only two groups (never or ever in union) were used, because very few young men were formerly in union.
 
 ## Analysis
 
-*To write.*
+All estimates account for the complex survey design, using survey weights, clusters and strata, with the `survey` package in R. Estimates for facility visitors were obtained by taking subsets of the full survey design, so that standard errors reflect the full sample structure.
+
+Survey-weighted percentages with 95% confidence intervals describe the share of facility visitors who had never been tested, by sex and age group. Survey-weighted logistic regression models estimated adjusted odds ratios for never having been tested, separately for young women and young men, and in a combined model including sex. The combined model included only variables measured for both sexes, and used the standard DHS weights for each sample; this is a common approximation when pooling women's and men's data.
+
+Because never having been tested is a common outcome in this population, odds ratios overstate relative differences compared with prevalence ratios. All models were therefore repeated using modified Poisson regression to estimate prevalence ratios. Collinearity among explanatory variables was assessed using generalised variance inflation factors; all adjusted values were 1.61 or lower, indicating no material collinearity.
+
+The full code is available in the project repository. The analysis datasets are not shared, in accordance with DHS data access terms.
 
 # Results
 
 ## Missed opportunities by sex and age
 
-*To write.*
+Among young women who visited a health facility in the past 12 months, 24.2% (95% CI 22.8–25.7) had never been tested for HIV. Among young men, the figure was twice as high: 48.0% (46.1–49.9).
+
+The gap was largest among adolescents (@tbl-missed). Two in three adolescent boys aged 15–19 who visited a facility (66.5%) had never been tested, compared with 40.9% of adolescent girls. Among those aged 20–24, 22.7% of young men had never been tested, compared with 6.3% of young women. The confidence intervals for young women and young men did not overlap in either age group.
 
 ```{r}
 #| label: tbl-missed
@@ -51,24 +75,59 @@ model_results <- read_csv("output/model_results.csv", show_col_types = FALSE)
 kable(table1, col.names = c("Sex", "Age group", "Never tested, % (95% CI)"))
 ```
 
+Classifying men's visits reported as "one year ago" as within the 12-month window changed the share of young male visitors never tested only slightly, from 48.0% to 49.3% (47.5–51.1), and did not alter the pattern by age.
+
 ## Characteristics associated with being missed
 
-*To write.*
+In the combined model (@fig-forest), young men had 2.56 times the odds of never having been tested compared with young women (adjusted odds ratio [aOR] 2.56, 95% CI 2.22–2.95), after adjusting for age, education, residence, province, wealth, marital status, sexual activity and internet use. Expressed as a prevalence ratio, young men were about 1.5 times as likely as young women to have never been tested (PR 1.49, 1.40–1.59).
+
+Young people aged 20–24 had lower odds of being missed than adolescents (aOR 0.31, 0.27–0.36), as did those who had ever been in a union (aOR 0.19, 0.15–0.25), who were sexually experienced (aOR 0.24–0.27 compared with those who had never had sex), who had secondary or higher education (aOR 0.49, 0.42–0.57), and who had used the internet in the past year (aOR 0.56, 0.46–0.67). Household wealth was not associated with being missed, and neither was urban or rural residence.
+
+There were marked differences by province. Compared with Lusaka, young people in seven of the nine other provinces had higher odds of having never been tested, ranging from aOR 1.61 in Central Province to aOR 2.96 in North-Western Province.
 
 ![Adjusted odds ratios for never having been tested for HIV among young people who visited a health facility in the past 12 months (combined model).](output/forest_combined.png){#fig-forest}
 
+**Young women.** Among young women, having ever given birth was the characteristic most strongly associated with having been tested (aOR 0.09, 0.07–0.12; PR 0.15). Being currently in a union, being sexually experienced, having secondary or higher education and using the internet were also associated with lower odds of being missed. After adjusting for these characteristics, young women aged 20–24 still had lower odds of being missed than adolescents (aOR 0.44, 0.34–0.58), but the difference was much smaller than the unadjusted comparison suggested. Four provinces (Copperbelt, Eastern, Muchinga and North-Western) had higher odds than Lusaka.
+
+**Young men.** Among young men, the age difference was larger (aOR 0.30, 0.25–0.36). Medically circumcised men had lower odds of being missed than uncircumcised men (aOR 0.64, 0.52–0.78). Traditionally circumcised men had a similar point estimate (aOR 0.69), but the estimate was imprecise (0.43–1.10), so the data cannot establish whether the association is specific to medical circumcision. All nine provinces had higher odds than Lusaka, with the highest in North-Western Province (aOR 5.87, 3.59–9.59; PR 2.03).
+
+All main findings were consistent in direction and statistical significance when prevalence ratios were estimated instead of odds ratios. Full results for all models are provided in the project repository.
+
 # Discussion
 
-*To write.*
+This analysis finds that a large share of young people who visit health facilities in Zambia have never been tested for HIV. One in four young women and almost one in two young men who visited a facility in the past year had never been tested. The figure is highest among adolescent boys, of whom two in three had never been tested. Most never-tested young people had been in contact with a health facility in the previous year, so many of them had already been reached by the health system without being tested.
+
+The strongest pattern is the association between childbirth and testing among young women. Antenatal care in Zambia routinely includes HIV testing, and young women who had given birth were much less likely to have been missed. This likely explains a large part of the difference between young women and young men, and between older and younger women: young men, and young women who have not been pregnant, have no comparable routine point of contact with testing services. Among young men, medical circumcision was associated with lower odds of being missed, which is consistent with circumcision programmes providing a similar point of contact, although the data could not distinguish this from an effect of circumcision in general.
+
+Even after accounting for childbirth, partnership and sexual activity, adolescents remained more likely to be missed than young adults, especially among young men. This suggests that adolescents who attend health facilities are less likely to be offered or to accept a test, independently of their sexual and reproductive history. Education and internet use were associated with lower odds of being missed, while household wealth was not, which suggests that information and awareness matter more than economic resources once a young person has reached a facility.
+
+The provincial differences, particularly for young men, point to variation in how consistently testing is offered across the country. Lusaka had the lowest odds of missed testing, and North-Western Province the highest.
+
+These findings are broadly consistent with earlier ZDHS analyses, which found higher testing among older youth, those in a union and circumcised young men [3], and with evidence that gaps in testing persist among younger men and in particular provinces [6].
+
+The findings have practical implications, particularly in the context of reduced donor funding. Routinely offering HIV testing to young people at every facility visit, with particular attention to adolescents and young men, would use contact that already exists and does not depend on outreach programmes that may be scaled back. The provinces with the largest gaps may benefit most.
 
 # Limitations
 
-*To write.*
+- **Cross-sectional data.** The associations reported cannot be interpreted as causal effects.
+- **Timing.** The outcome is lifetime testing, while facility visits refer to the past 12 months. The survey does not record whether a test was offered at a specific visit, so "missed opportunity" refers to young people who had contact with a facility in the past year and had never been tested.
+- **Different measures for women and men.** The facility-visit measure was constructed for men from a different question than the one asked of women, so comparisons between the sexes should be interpreted with some caution. Women's visits may also include visits for their children's care. A sensitivity analysis showed that the main classification decision for men did not affect the findings.
+- **Self-reported data.** Testing history and facility visits are self-reported and may be affected by recall or social desirability bias.
+- **Pooled weights.** The combined model used the standard DHS weights for each sex, which is a common approximation but does not exactly reflect the population sex ratio.
+- **Small groups.** Some categories, such as traditionally circumcised men and formerly married women, were small, and their estimates are imprecise.
+- **Borderline results.** A small number of estimates, including the richest wealth quintile among men, were close to the threshold of statistical significance in some models only, and are not interpreted as findings.
+- **Pre-funding-cut baseline.** Data were collected in 2024, before the 2025 funding reductions, so the analysis cannot measure their effects.
 
 # Conclusion
 
-*To write.*
+Many young people in Zambia who visit health facilities have never been tested for HIV, particularly adolescents and young men. Routine testing during antenatal care appears to explain much of the difference between young women and young men, highlighting the absence of a comparable routine point of contact for young men and for adolescents who have not been pregnant. Offering testing to young people at every facility visit is a practical way to close this gap, using contact that already exists, at a time when funding for other forms of outreach is under pressure.
 
 # References
 
-*To add.*
+1. SHIFT. *Healthcare provider perspectives on clinic operations in Zambia following the 2025 funding cuts: qualitative data.* SHIFT Policy Brief, 7 April 2026.
+2. UNAIDS. *"My greatest fear is that we will return to the dark days of the epidemic": UNAIDS Country Director reports on the impact of funding cuts to the HIV response in Zambia.* Feature story, 21 May 2025.
+3. Heri AB, Cavallaro FL, Ahmed N, Musheke MM, Matsui M. Changes over time in HIV testing and counselling uptake and associated factors among youth in Zambia: a cross-sectional analysis of demographic and health surveys from 2007 to 2018. *BMC Public Health.* 2021;21:456.
+4. [Authors to add]. Reversal in HIV testing uptake among adolescent girls in Zambia, 2007–2024: a decomposition analysis of four Demographic and Health Surveys. [Journal, year, volume to add.]
+5. Mwale M, Rosen S, Scott N, Mutanda N, Haimbe P, Shakwelele H, Sivile S, Morgan A, Mokhele I, Ngoma T. *Facility-level variation in the impact of the 2025 donor funding cuts on HIV testing in Zambia.* SHIFT Policy Brief, 28 May 2026.
+6. [Authors to add]. Trends and determinants of HIV testing uptake among men aged 15–59 years in Zambia: a multilevel analysis of the Zambia Demographic and Health Surveys, 2007–2024. *medRxiv* [preprint]. 2026.
+7. Zambia Statistics Agency, Ministry of Health [Zambia], ICF. *Zambia Demographic and Health Survey 2024.* Lusaka, Zambia, and Rockville, Maryland, USA: Zambia Statistics Agency, MoH and ICF; 2025.
