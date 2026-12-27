@@ -48,7 +48,7 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
@@ -62,3 +62,6 @@ data/raw/
 # Derived DHS microdata: also not to be redistributed
 data/clean/*.rds
 data/clean/*.csv
+
+/.quarto/
+**/*.quarto_ipynb

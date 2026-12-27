@@ -1,0 +1,74 @@
+---
+title: "Missed opportunities for HIV testing among young people in Zambia"
+subtitle: "Who visits a health facility but has never been tested? Evidence from the 2024 Zambia Demographic and Health Survey"
+author: "Chipo Ngandu Munyama"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(tidyverse)
+library(knitr)
+
+table1        <- read_csv("output/table_1.csv", show_col_types = FALSE)
+model_results <- read_csv("output/model_results.csv", show_col_types = FALSE)
+```
+
+# Introduction
+
+*To write.*
+
+# Data and methods
+
+## Data
+
+*To write.*
+
+## Measures
+
+*To write.*
+
+## Analysis
+
+*To write.*
+
+# Results
+
+## Missed opportunities by sex and age
+
+*To write.*
+
+```{r}
+#| label: tbl-missed
+#| tbl-cap: "Percentage of young people aged 15–24 who visited a health facility in the past 12 months and had never been tested for HIV, by sex and age group. Survey-weighted estimates with 95% confidence intervals."
+kable(table1, col.names = c("Sex", "Age group", "Never tested, % (95% CI)"))
+```
+
+## Characteristics associated with being missed
+
+*To write.*
+
+![Adjusted odds ratios for never having been tested for HIV among young people who visited a health facility in the past 12 months (combined model).](output/forest_combined.png){#fig-forest}
+
+# Discussion
+
+*To write.*
+
+# Limitations
+
+*To write.*
+
+# Conclusion
+
+*To write.*
+
+# References
+
+*To add.*
